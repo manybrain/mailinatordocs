@@ -1,0 +1,66 @@
+---
+id: list-public-inbox-messages
+title: "Get messages from a public inbox"
+description: "Reads a public Mailinator inbox without an API token. Public inboxes are visible to anyone; do not use them for sensitive data."
+sidebar_label: "Get messages from a public inbox"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNV0tvGzcQ/isDnpJiLTlOG8Bb9GAUQWoUad3YORSGUFHLkcRk+ciQVKwK+u/FkLt6xJvEDnrIyVqSM/PNN09vRJSLIOpb8RpDkAsMYlIJ55Fk1M5eKlGLVod4lWatbi7tzN3tHlYiYJNIx7WobyeVUBga0p7lRC3eoFQBJPgsCa+lbrWV0RFo1gIfdVy6FEFauLi6hOjeox1BsVOeYABJCCsd9KxFiA6kXTuLP4NyYF2EFBDiEg3MHUFAG3TUKwQloxyJSnhJ0mBEYv82wkqDohZZtaiEZpBexqWoBOGHpAmVqCMl/NST7DVohTbquUYawRW5lVYIEozULd+ycnDEcCCiNHD9+hr80lkEm8wMCZ4wSD4ljKRxJdunI3gbEKY/TNk3I2Oz7LjxhHPN/n9cIiGE5L2jiApm62wBrfJO28hehmaJRop6I+Las4MhkrYLsd1WO59bbXTsff6QkNZHTs9lG+55/UeB7eZguoAzSsKYyMKTZyfn55BsiyHAdJ7a9hdmbvp0EJG2ERdIohJGW22SEfWzShh5V36fn7PtuUxtFPVPp4fAg6PH4r52FMGRQsppUQCj2nnxJc4qgZYR3QoZGrSqnLH+7mNygPTw/BBzkyg4eiTqX7NQqQLmuXE2aps4xTxpR+DlAhWwFgxfifuErQXvbMDA92enp/zn2GBXxRCSMZI0hj4vUYlKsHm0kcWk961ucjcYvwssu7lv283eYcOR8sS9I+piWTkjtR3AWInohui3qW3lrMVSiNtKmLAIBw8lkWQ2dUQTvm5fq0HbIZXnQ3dzcmbwwpFefPZyyBs+1pwRA3Uwd2RkLEcvfsyYsHFWhX/kwg1I8AOXqMHBOhdSKc0Bku3Vgf+ll0Udmc8+4Nc53uss1mXq1+PwQBNH4+FNl4Jiu2X5Xdl8mogviXKZdq//t9wLUcYUBsPStYLBO2Q4D0m5Hf0PJCf7eURKRhKXjmfsArMHPI5qMZZej1dn41I+YVxG6LgbiuNN/rHN85dW/XhL1IpaLGP0oR6zhpHZjdxR44z4tOVckVOp4Q8oegR3jn6kXzPNhckLr2+4L/2GUuFhukivf8d13+mW5brq++BFiktH+t8cviHreYTuBuZuCQBt8+mRPBTtI3h5J41vsYbp0X0Nf7tENyjNxdVlRjsdcTh77H/lNvw56H2T7pBnGI9BLEM+neavKWR1sFs/RrnYtJ2Xyu7rcb8QXVxdikrcnQStcCbppJUzbDsGeelohin806NlDM9B4VzbnIF55jGWY/VAOEdC2+AIbpYIwWOj551iaKSPibA4oVyTDNq4H5kVcC2FCko+ViCtAkrtfg8JgHfeBVSQLA/e+9nHE4tTtSA/Oz17cXL6/OTslGPkXYhG5uLuAvAK437r4Ka73yP79e2Iis2+aXwHe2eXYhHv4ti3PAC3VSnPTVfht5x/zMgZe1KqnMs/g8hJmWGIStTF30klli5EltxsZjLgW2q3Wz4uqcsNQOnALfszG8YhRd++2g269h7XBzvmSraJ3wheiR6O6SFr2xesd4viNxp//Pb1BSi7/W8PZsIfpMtEfVSonrzp9san8H3/GzJISN9s7fqQjp6oktrbybbqZwdzU+4umgb9YUTvrQJM6m58vnp5I7bb/wAJBCbS
+sidebar_class_name: "get api-method"
+info_path: docs/api/mailinator-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get messages from a public inbox"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/api/v2/domains/public/inboxes/{inbox}"}
+  context={"endpoint"}
+>
+
+</MethodEndpoint>
+
+
+
+Reads a public Mailinator inbox without an API token. Public inboxes are visible to anyone; do not use them for sensitive data.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-public-inbox-messages.ParamsDetails.json")}
+>
+
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-public-inbox-messages.RequestSchema.json")}
+>
+
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-public-inbox-messages.StatusCodes.json")}
+>
+
+</StatusCodes>

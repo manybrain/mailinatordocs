@@ -13,9 +13,9 @@ Use the API when your tests need to retrieve email or SMS messages, extract link
 
 Messages are typically (and historically) email messages. Hence the format of messages tend to look like emails but in reality any message can be fed, routed, and read or delivered through the system. In a broader scope messages generally arrive via email, SMS, or direct HTTP Post.
 
-Subscribers can read messages in both the **Public** and their own **Private** Mailinator email systems with the API. They may also route/inject messages but only to their [Private Mailinator domains](/documentation/docs/core/privatemailbox/).
+You can read messages in public `@mailinator.com` inboxes through the API without an account or API token. Use the `public` domain for these reads, for example `GET https://api.mailinator.com/api/v2/domains/public/inboxes/{inbox}`. Public inboxes are visible to anyone, so use them only for non-sensitive testing.
 
-Access to the API (and messages in general) are subject to your subscription plan's rate limits.
+A team API token is required to read messages in your [Private Mailinator domains](/documentation/docs/core/privatemailbox/). Subscribers can also route and inject messages into their private domains. Other API operations may have different authentication requirements; check the relevant endpoint. Public and private API requests are subject to applicable rate limits.
 
 ### Messages
 
