@@ -63,7 +63,7 @@ const sidebars = {
         type: 'generated-index',
         description: 'Learn the essentials to make the most of Mailinator.',
       },
-      items: ['guides/goodinboxnames','guides/inject-message', 'guides/injectVSwebhook','guides/webhook4sms']
+      items: ['guides/goodinboxnames','guides/inject-message', 'guides/injectVSwebhook','guides/webhook4sms','guides/rotate-api-token']
     },
     {
       type: 'category',
@@ -102,7 +102,7 @@ const sidebars = {
         type: 'generated-index',
         description: 'Use our SDKs to integrate Mailinator into your applications quickly.',
       },
-      items: ['sdks/overview', 'sdks/javascript-sdk', 'sdks/typescript-sdk','sdks/ruby-and-javascript-1.1.0']
+      items: ['sdks/overview', 'sdks/javascript-sdk', 'sdks/typescript-sdk']
     },
     {
       type: 'category',

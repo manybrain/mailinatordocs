@@ -66,7 +66,10 @@ npm install
 
 Run the API generator whenever the OpenAPI spec changes, then start Docusaurus:
 
+Before running the generator, delete `docs/api/mailinator-api.info.mdx`. The cleanup script removes the generated endpoint pages, but this overview page is only regenerated when it is missing; deleting it ensures its version badge and authentication details come from the current OpenAPI specification.
+
 ```bash
+rm docs/api/mailinator-api.info.mdx
 npm run update-api-docs   # regenerates docs/api and sidebar
 npm run start             # launches http://localhost:3000
 ```
