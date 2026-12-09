@@ -33,6 +33,7 @@
     "@docusaurus/types": "3.10.2"
   },
   "overrides": {
+    "websocket-driver": "0.8.3",
     "@docusaurus/core": {
       "tinypool": "2.1.2"
     }
