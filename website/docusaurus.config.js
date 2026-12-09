@@ -67,6 +67,10 @@ const config = {
       {
         redirects: [
           {
+            to: '/docs/sdks/overview',
+            from: '/docs/sdks/ruby-and-javascript-1.1.0',
+          },
+          {
             to: '/docs/intro',
             from: '/docs',
           },
@@ -94,8 +98,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/mailinator-social-card.png',
       docs: {
         sidebar: {
           hideable: true,
