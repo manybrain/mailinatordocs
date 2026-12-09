@@ -29,7 +29,7 @@ On the left of the Web User Interface you'll see [Private Team Inbox](https://ww
 
 ### Find Your API Key
 
-On the [Team Settings page](https://www.mailinator.com/v4/private/team_settings.jsp), you'll also notice your API token. This token allows you to access all email in Mailinator (public and private) via API instead of the Web.&#x20;
+On the [Team Settings page](https://www.mailinator.com/v4/private/team_settings.jsp), you'll find your team API token. Use it to access messages in your private domain through the [API Reference](/documentation/docs/api/). Reading public inboxes through the API does not require a token.
 
 If you need to replace your token, follow [Rotate Your API Token](./guides/RotateApiToken.md).
 

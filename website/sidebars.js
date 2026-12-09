@@ -34,6 +34,11 @@ const sidebars = {
       items: ['intro','quickstart','install','gettingaround']
     },
     {
+      type: 'link',
+      label: 'API Reference',
+      href: '/documentation/docs/api/',
+    },
+    {
       type: 'category',
       label: 'Core Concepts',
       link: {
