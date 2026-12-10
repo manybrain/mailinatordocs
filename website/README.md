@@ -36,7 +36,7 @@ website/
 
 1. When the project is built, a new directory called `/build` will appear. This is where we will serve files from.
 2. All docs for the site should go under `/docs` and into it's respective directory. 
-3. The API reference docs in `/docs/api` are all auto-generated except for `/docs/api/index.md`.
+3. The API reference docs in `/docs/api` are auto-generated except for `index.md` and `tools.md`.
 
 ## Adding New Pages
 
@@ -58,6 +58,8 @@ title: Message Delivery
 
 ### Installation
 
+Use Node.js 26. CI reads the version from the repository root's `.nvmrc`. If you use nvm, run `nvm install` and `nvm use` from the repository root before installing the website dependencies.
+
 ```bash
 npm install
 ```
@@ -66,10 +68,9 @@ npm install
 
 Run the API generator whenever the OpenAPI spec changes, then start Docusaurus:
 
-Before running the generator, delete `docs/api/mailinator-api.info.mdx`. The cleanup script removes the generated endpoint pages, but this overview page is only regenerated when it is missing; deleting it ensures its version badge and authentication details come from the current OpenAPI specification.
+The command removes generated endpoint pages, parameter and schema JSON files, the API information page, and generated sidebars before recreating them from the current specification. It preserves handwritten guides such as `docs/api/index.md` and `docs/api/tools.md`. Custom API navigation links belong in `sidebars.js`, where they survive regeneration.
 
 ```bash
-rm docs/api/mailinator-api.info.mdx
 npm run update-api-docs   # regenerates docs/api and sidebar
 npm run start             # launches http://localhost:3000
 ```
@@ -77,6 +78,8 @@ npm run start             # launches http://localhost:3000
 The dev server hot-reloads most edits automatically.
 
 *Note: API docs are static files in the `/docs/api/` folder and are under version control.*
+
+Run `npm test` to check that cleanup removes generated files and preserves handwritten content.
 
 ## Build
 

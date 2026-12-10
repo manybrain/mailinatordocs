@@ -6,6 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "test": "node --test scripts/*.test.js",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -51,6 +52,6 @@
     ]
   },
   "engines": {
-    "node": ">=20.0"
+    "node": "26.x"
   }
 }
