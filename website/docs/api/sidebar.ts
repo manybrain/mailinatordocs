@@ -4,18 +4,7 @@ const sidebar: SidebarsConfig = {
   apisidebar: [
     {
       type: "doc",
-      id: "api/intro",
-      label: "Overview"
-    },
-    {
-      type: "doc",
       id: "api/mailinator-api",
-      label: "Authentication"
-    },
-    {
-      type: "doc",
-      id: "api/tools",
-      label: "Developer Tools"
     },
     {
       type: "category",
@@ -111,7 +100,7 @@ const sidebar: SidebarsConfig = {
           label: "Get SMTP headers for a message from a domain",
           className: "api-method get",
         },
-                {
+        {
           type: "doc",
           id: "api/list-inbox-message-links",
           label: "Get links in a message from an inbox",
@@ -199,6 +188,24 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "Webhook",
+      items: [
+        {
+          type: "doc",
+          id: "api/post-webhook-message",
+          label: "Inject a message using a webhook token",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/post-webhook-inbox-message",
+          label: "Inject a message for an inbox using a webhook token",
+          className: "api-method post",
+        },
+      ],
+    },
+    {
+      type: "category",
       label: "Domains",
       items: [
         {
@@ -228,7 +235,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "api/get-stored-authenticator-code",
-          label: "Get instant TOTP code based on a stored authenticator ID Generates a Time-based One-Time Password (TOTP) code using an already saved authenticator. The generated code can be used for two-factor authentication (2FA) during login or other secure operations. authenticator_id is case sensitive.",
+          label: "Get instant TOTP code based on a stored authenticator ID",
           className: "api-method get",
         },
       ],
@@ -254,24 +261,6 @@ const sidebar: SidebarsConfig = {
           id: "api/get-team-info",
           label: "Get team info snapshot",
           className: "api-method get",
-        },
-      ],
-    },
-        {
-      type: "category",
-      label: "Webhooks",
-      items: [
-        {
-          type: "doc",
-          id: "api/post-webhook-inbox-message",
-          label: "Inject a message into a specific inbox using a webhook token",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
-          id: "api/post-webhook-message",
-          label: "Inject a message using a webhook token",
-          className: "api-method post",
         },
       ],
     },

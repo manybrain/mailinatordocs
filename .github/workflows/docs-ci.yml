@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: ".nvmrc"
 
       - name: Lint OpenAPI spec
         run: npx @redocly/cli lint openapi/mailinator-api.yaml
@@ -28,3 +28,7 @@ jobs:
       - name: Build docs (website)
         working-directory: website
         run: npm run build
+
+      - name: Test documentation scripts
+        working-directory: website
+        run: npm test
