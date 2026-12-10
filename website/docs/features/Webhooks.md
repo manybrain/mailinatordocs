@@ -5,44 +5,48 @@ title: Webhooks
 
 # Webhooks
 
-Mailinator allows you to HTTP Post or Webhook messages into your Private Domain. This is extremely convenient for testing as now all your test emails, SMS messages, and Webhooks will reside in the same place and are accessible via the same Web Interface, API, and Rule System.
+Use incoming webhooks to POST JSON messages into a [Private Domain](/documentation/docs/core/privatemailbox/). The messages appear in your Mailinator inboxes, where you can inspect them through the web interface or retrieve them through the API for test assertions.
 
-Webhooks are also useful for event-driven automation. Tests, CI/CD jobs, and [AI agents](/documentation/docs/category/ai-agents/) can react to incoming email, SMS, or webhook payloads, validate message content, extract links or OTP codes, and continue workflow testing without manually checking an inbox.
+## Before you start
 
-```json
-//This command will deliver the message to the "bob" inbox
+1. Choose the private domain that should receive the message.
+2. Open [Team Settings](https://www.mailinator.com/v4/private/team_settings.jsp) and create a **Webhook Token** for your integration.
+3. Set `MAILINATOR_DOMAIN` to your private domain and `MAILINATOR_WEBHOOK_TOKEN` to the webhook token in your shell or CI environment.
 
-curl -v -H "Content-Type: application/json" 
--d '{"from":"someplace@xyz.com","subject":"testing","text":"helloworld","to":"oto"}' 
-"https://www.mailinator.com/api/v2/domains/private/webhook/?whtoken={{token}}"
+Webhooks authenticate with a webhook token, separate from your team API token. Configure third-party integrations with the webhook token. Keep both the token and the resulting webhook URL private: anyone with a valid webhook URL can post messages using it.
 
+## Send a message
+
+With those environment variables set, run this command to send a message to the `bob` inbox:
+
+```bash
+curl --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{"to":"bob","from":"sender@example.com","subject":"Webhook test","text":"Hello from a webhook."}' \
+  "https://api.mailinator.com/api/v2/domains/${MAILINATOR_DOMAIN}/webhook?whtoken=${MAILINATOR_WEBHOOK_TOKEN}"
 ```
 
-### Webhook Token
+The JSON payload requires a `to` field. Optional fields include `from`, `subject`, `text`, `html`, and `headers`. See the [webhook API reference](/documentation/docs/api/post-webhook-message/) for the request schema.
 
-Webhooks into your Private System do **NOT** use your regular API Token.
+## Verify delivery
 
-* This is because a typical use case is to enter the Webhook URL into 3rd-party systems (i.e. Twilio, Zapier, IFTTT, etc) and you should never give out your API Token.
-* Check your Team Settings where you can create "Webhook Tokens" designed for this purpose.
+A successful request returns HTTP `200` with a JSON response containing `status` and `id`. Open the `bob` inbox in your selected private domain to inspect the message, or [list its messages through the API](/documentation/docs/api/list-inbox-messages/). Reading private messages through the API requires your team API token.
 
-### Webhook Urls
+## Webhook URL forms
 
-There are several permutations of the Webhook URLS. Say your Private Domain is mypd.com then all of the following urls are identical:
+You can supply the webhook token in the query string or in the domain segment of the URL:
 
-```html
-https://api.mailinator.com/api/v2/domains/mypd.com/webhook/?whtoken=<wh-token>
-https://api.mailinator.com/api/v2/domains/private/webhook/?whtoken=<wh-token>
-https://api.mailinator.com/api/v2/domains/<wh-token>/webhook/
+| Form | URL |
+| --- | --- |
+| Private domain and query token | `https://api.mailinator.com/api/v2/domains/{domain}/webhook?whtoken={webhook_token}` |
+| Token in the path | `https://api.mailinator.com/api/v2/domains/{webhook_token}/webhook/` |
+
+Replace the placeholders with your private domain and webhook token. Use one authentication form for each request.
+
+To target a specific inbox through the URL, use the [inbox webhook endpoint](/documentation/docs/api/post-webhook-inbox-message/):
+
+```text
+https://api.mailinator.com/api/v2/domains/{domain}/webhook/bob?whtoken={webhook_token}
 ```
 
-The incoming Webhook will arrive in the inbox designated by the "to" field in the incoming JSON payload. If the incoming payload does not contain a "to" field, or you wish to override the incoming destination, you may specify the designation inbox in the url:
-
-```html
-https://api.mailinator.com/api/v2/domains/private/webhook/bob?whtoken=<wh-token>
-```
-
-Incoming Webhooks are delivered to Mailinator inboxes and from that point onward are not notably different than other messages in the system (i.e. emails). You may retrieve such messages via the Web Interface, the API, or the Rule System. See the following documentation on the Message API for more information.
-
-As normal, Mailinator will list all messages in the Inbox page and via the Inbox API calls. If the incoming JSON payload does not contain a "from" or "subject", then dummy values will be inserted in these fields.
-
-For sensitive or repeatable automation workflows, use webhooks with a [Private Domain](/documentation/docs/core/privatemailbox/) rather than relying on [Public Mailinator inboxes](/documentation/docs/core/publicmailbox/).
+Keep `to` in the JSON payload for this endpoint as well; the request schema requires it. For the example above, use `"to":"bob"`.

@@ -8,17 +8,17 @@ title: Injection vs Webhook
 Mailinator offers a lot of solutions for automated testing, but choosing between [Injecting a Message](/documentation/docs/guides/inject-message) and Webhooks (Incoming) usually boils down to whether you are simulating an external sender or controlling the data flow yourself.
 
 ### Webhooks:
-Webhooks are the "open door" of Mailinator. You use these when you want to receive data from a third-party service (like Stripe, GitHub, or your own app’s outbound mailer).
+Use incoming webhooks when your application or a third-party service can POST messages in Mailinator's [webhook JSON format](/documentation/docs/features/webhooks/).
 
-* **Public Access**: Anyone with the URL can send data to it. No authentication is required to send the message. (Note: You do need a [Webhook token](/documentation/docs/features/webhooks/))
+* **Webhook authentication**: Requires a [Webhook Token](/documentation/docs/features/webhooks/) rather than your team API token. Anyone with a valid webhook URL can post messages using it, so keep the URL and token private.
 * **The "Real World" Test**: This is the best way to test how your system interacts with external services in a production-like environment.
-* Format: Typically receives standard HTTP POST requests.
+* Format: Receives HTTP POST requests with a JSON message payload.
 
 ### Injecting a Message:
 You use the Mailinator API to manually push a message into an inbox. [Learn more](/documentation/docs/guides/inject-message).
 
 * **Secure & Private**: Requires your API Key. This should only be done from your backend code or secure CI/CD environment—never from a client-side script where the key could be leaked.
-* **Granular Control**: Unlike a webhook, which just takes what it’s given, Injection allows you to define the sender, the subject, and the body (HTML or Text) exactly as you need it for a specific test case.
+* **Granular Control**: Injection allows you to define the sender, the subject, and the body (HTML or Text) exactly as you need it for a specific test case.
 * **Speed**: Since you aren't waiting on a third-party mail server to "eventually" send the email, injection is near-instantaneous for high-speed testing.
 
 :::tip
