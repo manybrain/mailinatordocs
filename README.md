@@ -55,6 +55,10 @@ For runnable Playwright email tests, see the [JavaScript/TypeScript example](exa
 
 For the same email workflow using Cypress and Node-side SDK tasks, see [examples/cypress](examples/cypress/README.md).
 
+### Ruby and RSpec SDK Example
+
+For the same email workflow using RSpec and the Ruby SDK, see [examples/rspec](examples/rspec/README.md).
+
 ### Vibium SDK Example
 
 For a browser-driven order form and email checks using Vibium and the JavaScript SDK, see [examples/vibium](examples/vibium/README.md).

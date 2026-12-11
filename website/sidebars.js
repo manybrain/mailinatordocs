@@ -75,6 +75,7 @@ const sidebars = {
       items: [
         'test-automation/cypress',
         'test-automation/playwright',
+        'test-automation/rspec',
         'test-automation/postman',
         'test-automation/vibium',
         'test-automation/webdriverio',
