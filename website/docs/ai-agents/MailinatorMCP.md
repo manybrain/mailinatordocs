@@ -5,7 +5,7 @@ title: Mailinator MCP
 
 # Mailinator MCP
 
-Mailinator MCP lets AI agents interact with Mailinator through the Model Context Protocol. This gives compatible agents a structured way to inspect inboxes and use email or SMS messages while completing a workflow.
+Mailinator MCP lets AI agents access Mailinator Private Domains through the Model Context Protocol using a team API token. This gives compatible agents a structured way to inspect inboxes and use email or SMS messages while completing a workflow.
 
 Mailinator MCP is available through the [Mailinator CLI](/documentation/docs/ai-agents/mailinator-cli/).
 
@@ -18,9 +18,7 @@ Use Mailinator MCP when an agent needs to:
 5. Validate that a transactional email was sent.
 6. Inspect email content while debugging an application.
 
-## Public and private usage
-
-Public Mailinator inboxes are useful for quick, non-sensitive agent experiments and do not require authentication.
+## Private domain access
 
 Use [Private Domains](/documentation/docs/core/privatemailbox/) for repeatable, sensitive, or production-like workflows. Private Domains are the recommended option when an agent needs to handle OTPs, reset links, login links, private test identities, or CI/CD test data.
 
@@ -34,13 +32,7 @@ npm install -g mailinator-cli
 
 ## Start the MCP server
 
-Start the MCP server for public inbox access:
-
-```bash
-mailinator-cli --start-mcp-server
-```
-
-For private domain access, set your Mailinator API token first:
+Set your Mailinator API token, then start the MCP server:
 
 ```bash
 export MAILINATOR_API_KEY=your_token_here
@@ -49,7 +41,7 @@ mailinator-cli --start-mcp-server
 
 ## Configure Claude Desktop
 
-Add Mailinator to your Claude Desktop MCP configuration. For private access, include `MAILINATOR_API_KEY` in the server environment:
+Add Mailinator to your Claude Desktop MCP configuration. Include `MAILINATOR_API_KEY` in the server environment:
 
 ```json
 {
@@ -82,7 +74,7 @@ Mailinator MCP provides:
 
 Once the MCP server is configured, useful prompts may include:
 
-1. "Check the joe@mailinator.com inbox."
+1. "Check my private domain for the latest test email."
 2. "Show me emails in my private myinbox."
 3. "Get the first email and extract any links."
 4. "Extract the OTP from this inbox."

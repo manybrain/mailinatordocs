@@ -74,30 +74,6 @@ paths:
                 $ref: '#/components/schemas/DeleteResponse'
         default:
           $ref: '#/components/responses/ErrorResponse'
-  /api/v2/domains/public/inboxes/{inbox}:
-    get:
-      tags:
-        - Messages
-      operationId: listPublicInboxMessages
-      summary: Get messages from a public inbox
-      security: []
-      description: >-
-        Reads a public Mailinator inbox without an API token. Public inboxes
-        are visible to anyone; do not use them for sensitive data.
-      parameters:
-        - $ref: '#/components/parameters/InboxParam'
-        - $ref: '#/components/parameters/LimitParam'
-        - $ref: '#/components/parameters/SortParam'
-        - $ref: '#/components/parameters/CursorParam'
-      responses:
-        "200":
-          description: Message summaries retrieved
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/InboxMessagesResponse'
-        default:
-          $ref: '#/components/responses/ErrorResponse'
   /api/v2/domains/{domain}/inboxes/{inbox}:
     get:
       tags:
@@ -238,28 +214,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PostMessageResponse'
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-  /api/v2/domains/public/inboxes/{inbox}/messages/{messageId}:
-    get:
-      tags:
-        - Messages
-      operationId: getPublicInboxMessage
-      summary: Get a message from a public inbox
-      security: []
-      description: >-
-        Reads a message from a public Mailinator inbox without an API token.
-        Public messages are visible to anyone.
-      parameters:
-        - $ref: '#/components/parameters/InboxParam'
-        - $ref: '#/components/parameters/MessageIdParam'
-      responses:
-        "200":
-          description: Message retrieved
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MessageDetail'
         default:
           $ref: '#/components/responses/ErrorResponse'
   /api/v2/domains/{domain}/inboxes/{inbox}/messages/{messageId}:
@@ -827,7 +781,7 @@ components:
       in: path
       required: true
       description: >-
-        Domain scope. Use `public`, `private`, or a specific private domain name
+        Private domain scope. Use `private` or a specific private domain name
         assigned to the team.
       schema:
         type: string
@@ -837,7 +791,6 @@ components:
       required: true
       description: >-
         Private domain scope. Provide a team private domain or custom domain.
-        The public domain is not supported by streaming endpoints.
       schema:
         type: string
     InboxParam:

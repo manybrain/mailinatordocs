@@ -6,6 +6,8 @@ title: Quickstart
 # Mailinator in 5 minutes
 
 
+This tutorial uses a Private Domain and a team API token.
+
 This quick tutorial will guide you through:
 
 - ✅ Getting Your API Key
@@ -26,7 +28,7 @@ Let's say you receive an email that contains a link to a friend's website. We ca
 
 ## 1. Getting Your API Key
 
-Before we begin, you'll need you API Key (or API token) from your account. To get it:
+For this private-domain tutorial, you'll need your API key (or API token) from your account. To get it:
 
 1. Log in to your [Mailinator Dashboard](https://www.mailinator.com/v4/private/inboxes.jsp?to=*).
 2. Go to [Team Settings](https://www.mailinator.com/v4/private/team_settings.jsp).

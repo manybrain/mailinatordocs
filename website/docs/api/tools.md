@@ -7,7 +7,7 @@ title: Developer Tools
 
 ## Postman
 
-If you prefer to use a tool like Postman to get started, we've made it easy by setting you up with a pre-built collection. All you have to do is make a copy, put in your API key and go:
+If you prefer to use Postman, copy our pre-built collection and add your team API token for authenticated requests. Webhook injection uses a separate webhook token.
 
 <a href="https://www.postman.com/mailinator-api/mailinator/collection" target="_blank" rel="noopener noreferrer"><img src="https://run.pstmn.io/button.svg" alt="Run In Postman" /></a>
 

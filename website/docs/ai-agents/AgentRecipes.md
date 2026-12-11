@@ -5,7 +5,7 @@ title: Agent Recipes
 
 # Agent Recipes
 
-Use these patterns to connect Mailinator to AI-agent workflows. Prefer [Private Domains](/documentation/docs/core/privatemailbox/) for any workflow involving authentication, tokens, OTPs, reset links, or private test data.
+Use these patterns to connect Mailinator to AI-agent workflows. Use [Private Domains](/documentation/docs/core/privatemailbox/) and a team API token whenever an agent retrieves email or SMS messages programmatically.
 
 ## Create an account, fetch an OTP, and complete signup
 

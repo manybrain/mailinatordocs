@@ -9,7 +9,7 @@ title: Private Mailbox
 Most customers use a [Private Mailbox](https://www.mailinator.com/v4/public/inboxes.jsp?vfpshow=true) due to its combination of privacy, repeatability, and API access. Private Mailboxes are the recommended Mailinator path for automated QA, CI/CD pipelines, AI-agent workflows, OTP testing, password resets, magic links, transactional email assertions, and SSO/OIDC identity flows. In addition, Private Mailboxes have several advantages over Public:&#x20;
 
 1. **Private Domains**. Subscribers receive one or more Private Domains which provide a private version of Mailinator. That is, you control all inboxes for a given domain (i.e. you can use a Domain you provide or the system will provide one for you). You may view all such inboxes in one "super inbox" which lists every email coming into the domain in realtime.&#x20;
-2. **API Access**. Subscribers gain API access to messages within the Mailinator system. They may use the API to access all email in their **Private Domain(s)** and to the **Public Mailinator** system.
+2. **API Access**. A team API token provides access to messages in your **Private Domain(s)** and authenticated API operations.
 3. **Longer email retention**. Emails in Private domains are not automatically deleted until your team's storage is exhausted. At this time, new emails push out old emails. Otherwise, emails in private domains are persistent as long as the account is active.
 4. **Automations**. Subscribers gain the ability to automate through tools like [webhooks](/documentation/docs/features/webhooks/), rules and injecting messages directly into their inbox.&#x20;
 5. **Authenticator**. Test 2FA and TOTP using [Authenticator](/documentation/docs/features/authenticatorinator/).

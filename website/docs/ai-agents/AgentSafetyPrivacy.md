@@ -5,11 +5,11 @@ title: Agent Safety and Privacy
 
 # Agent Safety and Privacy
 
-Mailinator can give AI agents access to email and SMS workflows, but agents should use the right Mailinator surface for the type of data they handle.
+Mailinator can give AI agents access to email and SMS workflows through Private Domains using a team API token.
 
 ## Public inboxes are public
 
-[Public Mailinator inboxes](/documentation/docs/core/publicmailbox/) are readable by anyone. They are useful for quick demos, non-sensitive experiments, and zero-setup tests.
+[Public Mailinator inboxes](/documentation/docs/core/publicmailbox/) are readable by anyone through the Mailinator website.
 
 Do not send secrets, production credentials, customer data, private tokens, OTP codes, password reset links, magic links, or sensitive workflow data to Public Mailinator inboxes.
 

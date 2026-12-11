@@ -15,7 +15,7 @@ Mailinator is an email, SMS, and authentication workflow testing platform for de
 
 Learn more about [Private Mailbox](/documentation/docs/core/privatemailbox/).
 
-Mailinator also provides a "public" domain for personal use where all email addresses (@mailinator.com) are completely public and usable by anyone. Public inboxes are useful for quick, non-sensitive testing, but Mailinator is not only a public disposable email service. Private domains, API access, SDKs, [webhooks](/documentation/docs/features/webhooks/), SMS, and [SSO/OIDC testing](/documentation/docs/features/universal-idp/) are designed for repeatable automation workflows.
+Mailinator also provides a "public" domain for personal use where all email addresses (@mailinator.com) are completely public and usable by anyone through the Mailinator website. Public inboxes are useful for quick, non-sensitive testing, but Mailinator is not only a public disposable email service. Private domains, API access, SDKs, [webhooks](/documentation/docs/features/webhooks/), SMS, and [SSO/OIDC testing](/documentation/docs/features/universal-idp/) are designed for repeatable automation workflows.
 
 Learn more about [Public Mailbox](/documentation/docs/core/publicmailbox/).
 

@@ -5,7 +5,7 @@ title: Mailinator CLI
 
 # Mailinator CLI
 
-The Mailinator CLI lets developers, testers, CI jobs, and [AI-agent workflows](/documentation/docs/category/ai-agents/) interact with Mailinator from the command line.
+The Mailinator CLI lets developers, testers, CI jobs, and [AI-agent workflows](/documentation/docs/category/ai-agents/) access Mailinator Private Domains from the command line using a team API token.
 
 Use the CLI when you want to:
 
@@ -24,8 +24,7 @@ Use the CLI for workflows such as:
 3. Retrieving a message as text, HTML, JSON, or full message data.
 4. Extracting links from an email.
 5. Debugging email workflows from a shell or automation script.
-6. Working with Public Mailinator inboxes for non-sensitive checks.
-7. Working with Private Domains for automated and sensitive workflows.
+6. Working with Private Domains for automated and sensitive workflows.
 
 ## Install the CLI
 
@@ -33,14 +32,6 @@ Install the CLI globally with npm:
 
 ```bash
 npm install -g mailinator-cli
-```
-
-## Public inboxes
-
-Public Mailinator inboxes do not require authentication. List emails in any public inbox by passing the inbox name and `public` domain mode:
-
-```bash
-mailinator-cli inbox testuser public
 ```
 
 ## Private domains
@@ -96,7 +87,7 @@ The CLI supports multiple output formats for AI, scripts, and manual debugging:
 
 Use verbose mode when you need more detail about CLI behavior or API requests.
 
-Public inboxes are public and should only be used for quick, non-sensitive experiments. For private automation, CI/CD, OTP, magic-link, or agent workflows, use a Private Domain with `MAILINATOR_API_KEY`.
+For CLI automation, CI/CD, OTP, magic-link, or agent workflows, use a Private Domain with `MAILINATOR_API_KEY`.
 
 ## Related resources
 

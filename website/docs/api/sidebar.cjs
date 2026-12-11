@@ -23,12 +23,6 @@ const sidebar = {
         },
         {
           type: "doc",
-          id: "api/list-public-inbox-messages",
-          label: "Get messages from a public inbox",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
           id: "api/list-inbox-messages",
           label: "Get all message summaries for an inbox",
           className: "api-method get",
@@ -44,12 +38,6 @@ const sidebar = {
           id: "api/post-message",
           label: "Create a message for an inbox",
           className: "api-method post",
-        },
-        {
-          type: "doc",
-          id: "api/get-public-inbox-message",
-          label: "Get a message from a public inbox",
-          className: "api-method get",
         },
         {
           type: "doc",

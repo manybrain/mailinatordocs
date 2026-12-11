@@ -19,10 +19,6 @@ curl --header "Authorization: YourTeamAPIToken"
 
 
 # --- Example 3 ---
-# Example uses a public domain with an inbox called testinbox:
-
-curl "https://api.mailinator.com/api/v2/domains/public/inbox/testinbox"
-
 # Example uses a private domain and gets all messages for a domain:
 
 curl "https://api.mailinator.com/api/v2/domains/private/inbox?limit=2"
@@ -180,7 +176,7 @@ Response:
     {
       "time": "61ms",
       "event": "INCOMING",
-      "details": "RCPT TO:<joe@mailinator.com>"
+      "details": "RCPT TO:<joe@yourprivatedomain.com>"
     },
     {
       "time": "61ms",
@@ -206,11 +202,6 @@ Response:
       "time": "91ms",
       "event": "DATA",
       "details": "[ 37703 data bytes received ]"
-    },
-    {
-      "time": "91ms",
-      "event": "MSG_SAVED",
-      "details": "Public Message Stored: joe-1685399503-21354072"
     },
     {
       "time": "93ms",
@@ -298,7 +289,7 @@ Response:
     {
       "time": "61ms",
       "event": "INCOMING",
-      "details": "RCPT TO:<joe@mailinator.com>"
+      "details": "RCPT TO:<joe@yourprivatedomain.com>"
     },
     {
       "time": "61ms",
@@ -324,11 +315,6 @@ Response:
       "time": "91ms",
       "event": "DATA",
       "details": "[ 37703 data bytes received ]"
-    },
-    {
-      "time": "91ms",
-      "event": "MSG_SAVED",
-      "details": "Public Message Stored: joe-1685399503-21354072"
     },
     {
       "time": "93ms",
