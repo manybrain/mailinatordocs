@@ -59,6 +59,10 @@ For the same email workflow using Cypress and Node-side SDK tasks, see [examples
 
 For the same email workflow using RSpec and the Ruby SDK, see [examples/rspec](examples/rspec/README.md).
 
+### Go SDK Example
+
+For the same email workflow using Go's built-in testing package and Go SDK, see [examples/go](examples/go/README.md).
+
 ### Vibium SDK Example
 
 For a browser-driven order form and email checks using Vibium and the JavaScript SDK, see [examples/vibium](examples/vibium/README.md).

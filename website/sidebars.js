@@ -73,12 +73,13 @@ const sidebars = {
         description: "You can integrate Mailinator into any testing framework or project, regardless of the programming language it's written in.",
       },
       items: [
-        'test-automation/cypress',
         'test-automation/playwright',
-        'test-automation/rspec',
+        'test-automation/cypress',
         'test-automation/postman',
-        'test-automation/vibium',
         'test-automation/webdriverio',
+        'test-automation/vibium',
+        'test-automation/rspec',
+        'test-automation/go',
       ]
     },
     {
