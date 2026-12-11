@@ -30,26 +30,32 @@ Below is a quick overview. Pick your preferred language below to jump to the SDK
     1. [Mailinator JavaScript SDK is installable via npm](https://www.npmjs.com/package/mailinator-client)
     2. [Github Code](https://github.com/manybrain/mailinator-javascript-client)  
     3. Read our How to Guide: [How to use the Mailinator JavaScript SDK](/documentation/docs/sdks/javascript-sdk)
+    4. Runnable email test: [Playwright](/documentation/docs/test-automation/playwright/)
   </TabItem>
   <TabItem value="java">
     1. [Mailinator Java SDK is installable via POM](/documentation/docs/install/#java-maven-central)
     2. [Github Code](https://github.com/manybrain/mailinator-java-client)  
+    3. Runnable email test: [Playwright](/documentation/docs/test-automation/playwright/)
   </TabItem>
   <TabItem value="csharp">
     1. [Mailinator C# SDK is installable via NuGet](https://www.nuget.org/packages/MailinatorApiClient)
     2. [Github Code](https://github.com/manybrain/mailinator-csharp-client)  
+    3. Runnable email test: [Playwright](/documentation/docs/test-automation/playwright/)
   </TabItem>
   <TabItem value="go">
     1. [Mailinator Go SDK is installable via Go Modules](https://pkg.go.dev/github.com/manybrain/mailinator-go-client)
     2. [Github Code](https://github.com/manybrain/mailinator-go-client)  
+    3. Runnable email test: [Go testing](/documentation/docs/test-automation/go/)
   </TabItem>
   <TabItem value="ruby">
     1. [Mailinator Ruby SDK is installable via gem](https://rubygems.org/gems/mailinator_client)
     2. [Github Code](https://github.com/manybrain/mailinator-ruby-client)  
+    3. Runnable email test: [RSpec](/documentation/docs/test-automation/rspec/)
   </TabItem>
   <TabItem value="python">
     1. [Mailinator Python SDK is installable via pip](https://pypi.org/project/mailinator-python-client-2)
     2. [Github Code](https://github.com/manybrain/mailinator-python-client)  
+    3. Runnable email test: [Playwright](/documentation/docs/test-automation/playwright/)
   </TabItem>
 </Tabs>
 

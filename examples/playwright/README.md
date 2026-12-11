@@ -1,6 +1,7 @@
 # Playwright email example
 
-For the same workflow in Python, see [the Python example](../playwright-python/README.md).
+For the same workflow in other languages, see the [Python](../playwright-python/README.md),
+[C#](../playwright-csharp/README.md), and [Java](../playwright-java/README.md) examples.
 
 Use Playwright Test with the Mailinator JavaScript/TypeScript SDK to inject one
 plain-text email, wait for that exact message, and assert its subject and body.
@@ -55,6 +56,9 @@ npm test -- --list
 
 The unit tests substitute SDK responses; they do not contact Mailinator. The live
 `npm test` run needs valid account configuration and makes API calls.
+
+To add browser actions, run `npx playwright install chromium` and request the
+`page` fixture in your test (`async ({ page }) => { ... }`).
 
 For application email testing, replace injection with the action that sends email
 to `${inbox}@${domain}`. Match by subject or another unique value, since your

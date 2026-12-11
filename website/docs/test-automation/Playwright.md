@@ -134,6 +134,9 @@ npm test -- --list
 
 ## Use it with your application
 
+To add browser actions, run `npx playwright install chromium` and request the
+`page` fixture in your test (`async ({ page }) => { ... }`).
+
 Once this example passes, replace the injection step with the browser action that
 sends email to `${inbox}@${domain}`. Then find the expected email by subject or a
 unique value from your test, retrieve it with the SDK, and assert its content.
