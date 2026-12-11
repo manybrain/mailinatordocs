@@ -47,6 +47,14 @@ In the [api examples directory](https://github.com/manybrain/mailinatordocs/tree
 
 Note: No guarantee these code examples are accurate.
 
+### Playwright SDK Example
+
+For runnable Playwright email tests, see the [JavaScript/TypeScript example](examples/playwright/README.md), [Python example](examples/playwright-python/README.md), and [C# example](examples/playwright-csharp/README.md), each using its language's Mailinator SDK.
+
+### Cypress SDK Example
+
+For the same email workflow using Cypress and Node-side SDK tasks, see [examples/cypress](examples/cypress/README.md).
+
 ### Old Documentation Site
 
 The [old documentation site](https://github.com/manybrain/m8rdocs) still lives here but is out of date.

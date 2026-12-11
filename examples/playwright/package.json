@@ -1,0 +1,22 @@
+{
+  "name": "mailinator-playwright-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test",
+    "test:unit": "node --test mailinator.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "mailinator-client": "1.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}
