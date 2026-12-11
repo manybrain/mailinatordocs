@@ -76,6 +76,8 @@ const sidebars = {
         'test-automation/cypress',
         'test-automation/playwright',
         'test-automation/postman',
+        'test-automation/vibium',
+        'test-automation/webdriverio',
       ]
     },
     {

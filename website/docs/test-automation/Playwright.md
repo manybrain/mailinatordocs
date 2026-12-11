@@ -8,14 +8,15 @@ import TabItem from '@theme/TabItem';
 
 # Playwright
 
-Use the Mailinator SDK with Playwright in JavaScript/TypeScript, Python, or C# to
+Use the Mailinator SDK with Playwright in JavaScript/TypeScript, Python, C#, or Java to
 retrieve email and check its content. Each example uses one workflow: inject an
 order confirmation email into a private inbox, wait for its exact ID, assert its
 subject and body, and delete the message.
 
 The runnable [JavaScript/TypeScript example](https://github.com/manybrain/mailinatordocs/tree/main/examples/playwright),
 [Python example](https://github.com/manybrain/mailinatordocs/tree/main/examples/playwright-python),
-and [C# example](https://github.com/manybrain/mailinatordocs/tree/main/examples/playwright-csharp)
+[C# example](https://github.com/manybrain/mailinatordocs/tree/main/examples/playwright-csharp),
+and [Java example](https://github.com/manybrain/mailinatordocs/tree/main/examples/playwright-java)
 live in this documentation repository. None needs an application server or
 browser download for this first SDK test. Injection bypasses SMTP and does not
 test whether your application sends email.
@@ -391,6 +392,163 @@ another unique value, since your application will not return the injected messag
 
 Keep API tokens and SDK calls in the C# process, outside `Page.EvaluateAsync()`.
 See the [SDK overview](/documentation/docs/sdks/overview/) for other languages.
+
+</TabItem>
+
+<TabItem value="java" label="Java">
+
+## What you need
+
+- JDK 21, Maven 3.9 or newer, and Git. Set `JAVA_HOME` to JDK 21.
+- A Mailinator API token and a private domain with API access and message injection
+  enabled for your account.
+
+Use your actual private domain from Mailinator. Public `@mailinator.com` inboxes
+are readable by anyone and are unsuitable for sensitive test messages.
+
+The example uses JUnit and initializes Playwright without launching a browser.
+Maven sets `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` to avoid automatic browser downloads.
+
+## Install the development SDK
+
+This example uses SDK version `2.5.1` from the `develop` branch, pinned to commit
+`684c031dd5c789567eea7e0247df738a96ff1713`. It is not yet published on Maven Central,
+so install the pinned source locally first. The older Central release has a
+different API and does not work with this example.
+
+Clone the documentation repository and enter the example directory:
+
+```bash
+git clone https://github.com/manybrain/mailinatordocs.git
+cd mailinatordocs/examples/playwright-java
+```
+
+If you already have this repository, start in `examples/playwright-java`. Then:
+
+```bash
+git clone --branch develop --single-branch https://github.com/manybrain/mailinator-java-client.git .sdk/mailinator-java-client
+git -C .sdk/mailinator-java-client checkout --detach 684c031dd5c789567eea7e0247df738a96ff1713
+mvn -f .sdk/mailinator-java-client/pom.xml -Dmaven.test.skip=true -Dmaven.javadoc.skip=true install
+```
+
+This builds the dependency and installs it into your local Maven repository. It
+skips the SDK's own tests and javadocs; the example's tests run separately below.
+The `.sdk` directory is ignored by Git. Use JDK 21 for the source build, which
+uses a Lombok version that predates newer JDKs.
+
+## Configure credentials
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env`. Edit `.env` with your values:
+
+```dotenv
+MAILINATOR_API_TOKEN=your_api_token_here
+MAILINATOR_DOMAIN=your_private_domain_here
+```
+
+The live test loads the Git-ignored `.env` from the example directory. Existing
+shell or CI variables take precedence. Never commit your API token.
+
+## Inject, retrieve, and check an email
+
+The complete live test in `src/test/java/com/mailinator/examples/EmailTest.java` is:
+
+```java
+package com.mailinator.examples;
+
+import com.manybrain.mailinator.client.MailinatorClient;
+import com.manybrain.mailinator.client.message.Part;
+import com.microsoft.playwright.Playwright;
+import io.github.cdimascio.dotenv.Dotenv;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
+
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@Tag("live")
+class EmailTest {
+  @Test
+  @Timeout(60)
+  void retrievesEmailAndChecksSubjectAndBody() throws Exception {
+    // Starts the real Playwright driver; no browser is launched.
+    try (Playwright playwright = Playwright.create()) {
+      Dotenv env = Dotenv.configure().directory(System.getProperty("user.dir")).ignoreIfMissing().load();
+      var config = MailinatorEmail.readConfiguration(
+          env.get("MAILINATOR_API_TOKEN"), env.get("MAILINATOR_DOMAIN"));
+      var helper = new MailinatorEmail(new MailinatorClient(config.token()), config.domain());
+      String subject = "Your order confirmation";
+      String body = "Thanks for your order. Your order number is 12345.";
+
+      var message = helper.receive(subject, body);
+
+      assertEquals(subject, message.getSubject());
+      // This example injects only plain text, not multiple MIME formats.
+      String receivedBody = message.getParts().stream().map(Part::getBody).collect(Collectors.joining("\n"));
+      assertTrue(receivedBody.contains(body));
+    }
+  }
+}
+```
+
+The [helper](https://github.com/manybrain/mailinatordocs/blob/main/examples/playwright-java/src/test/java/com/mailinator/examples/MailinatorEmail.java)
+creates a unique inbox with `UUID.randomUUID()` and uses the SDK's standard
+`PostMessageRequest`, `GetInboxRequest`, `GetMessageRequest`, and
+`DeleteMessageRequest` classes. It waits for the exact injected message ID and
+deletes only that message in `finally`, before returning it for assertions.
+The development SDK uses the documented API paths directly.
+
+The body check is for this controlled plain-text email. Real multipart emails
+need assertions against the appropriate MIME part.
+
+## Run the test
+
+From `examples/playwright-java`, after installing the development SDK:
+
+```bash
+mvn -Dtest.groups=live test
+```
+
+A successful run reports one passing test. Missing configuration causes a clear
+failure naming the required variables. Check your token, private domain, and
+account permissions if a request fails.
+
+`SdkConfiguration` sets 10-second connection and read timeouts and disables the
+SDK's request logger, which can include headers and message content. It runs before
+any SDK request is constructed, since SDK request targets copy the client's
+configuration. Raw SDK exception details are kept out of test output.
+
+Polling checks a 30-second deadline between requests. JUnit requests interruption
+after 60 seconds; that does not guarantee cancellation of a blocking HTTP request.
+Network timeouts still apply, and an interrupted or failed run can leave its
+message behind if cleanup cannot complete.
+
+For offline checks:
+
+```bash
+mvn test
+```
+
+The default `unit` group tests real SDK requests and JSON parsing with stub HTTP
+responses. It does not contact Mailinator or launch Playwright. Test classes run
+in separate JVMs so the stub transport cannot affect a live run.
+
+## Use it with your application
+
+Follow the [Playwright Java setup instructions](https://playwright.dev/java/docs/intro)
+to install and launch a browser. Replace injection with a browser action that
+sends email to a unique inbox. Match by subject or another unique value, since
+your application will not return the injected message ID.
+
+Keep SDK calls and API tokens in Java, outside `page.evaluate()`. See the
+[example README](https://github.com/manybrain/mailinatordocs/blob/main/examples/playwright-java/README.md)
+for the pinned SDK source and the [SDK overview](/documentation/docs/sdks/overview/)
+for other languages.
 
 </TabItem>
 </Tabs>

@@ -49,11 +49,19 @@ Note: No guarantee these code examples are accurate.
 
 ### Playwright SDK Example
 
-For runnable Playwright email tests, see the [JavaScript/TypeScript example](examples/playwright/README.md), [Python example](examples/playwright-python/README.md), and [C# example](examples/playwright-csharp/README.md), each using its language's Mailinator SDK.
+For runnable Playwright email tests, see the [JavaScript/TypeScript example](examples/playwright/README.md), [Python example](examples/playwright-python/README.md), [C# example](examples/playwright-csharp/README.md), and [Java example](examples/playwright-java/README.md), each using its language's Mailinator SDK.
 
 ### Cypress SDK Example
 
 For the same email workflow using Cypress and Node-side SDK tasks, see [examples/cypress](examples/cypress/README.md).
+
+### Vibium SDK Example
+
+For a browser-driven order form and email checks using Vibium and the JavaScript SDK, see [examples/vibium](examples/vibium/README.md).
+
+### WebdriverIO SDK Example
+
+For the same email workflow using the WebdriverIO local runner and JavaScript SDK, see [examples/webdriverio](examples/webdriverio/README.md).
 
 ### Old Documentation Site
 
