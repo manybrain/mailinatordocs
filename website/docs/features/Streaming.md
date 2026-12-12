@@ -1,30 +1,42 @@
 ---
 id: streaming
-title: Streaming inbox feed
+title: Streaming
 ---
 
-If you want to see incoming messages in near real-time you can use Mailinator's [Streaming feed](https://www.mailinator.com/documentation/docs/api/stream-domain-messages/index.html) functionality. The feed uses a websocket-backed stream to show newly received messages without polling or refreshing the page.
+Watch incoming messages in the Mailinator web app or use the Streaming API to receive them in code without polling.
 
-## When to use
+## Live feed in the inbox UI
 
-Use the live feed to observe message throughput during load tests, to visually verify that messages are arriving during a test run, or to see Mailinator’s ingest capacity. Streaming can also help tests and [AI agents](/documentation/docs/category/ai-agents/) wait for new messages without repeatedly polling. The feed is read-only and does not expose full message content; it is intended as an operational view rather than an inspection tool.
+Open the [Private Team Inbox](https://www.mailinator.com/v4/private/inboxes.jsp?to=*) to watch message summaries arrive over a WebSocket. Use the read-only feed to verify delivery during a test run or watch message throughput during a load test. Pause the feed to inspect the summaries on screen.
 
-Streaming is a good fit when you want to observe message arrival in near real-time. If you need to inspect message bodies, extract links, read OTP codes, or make assertions in a test, use the [Messages API](/documentation/docs/api/) or an [SDK](/documentation/docs/sdks/overview/) after the message arrives.
+## Streaming API
 
-## Streaming vs polling vs webhooks
+The Streaming API keeps an HTTP connection open and delivers new messages in near real time. Send your team API token in the `Authorization` header. Choose the endpoint for the private scope you need.
 
-Use the option that matches your workflow:
+- [Stream a private domain](/documentation/docs/api/stream-domain-messages/) by specifying its name, or pass `private` to stream across all of your team's private domains.
+- [Stream one inbox](/documentation/docs/api/stream-inbox-messages/) by specifying its domain and inbox name.
 
-1. **Streaming** - Best for watching incoming messages in near real-time during a test run, load test, or operational check.
-2. **Polling** - Best for test automation that waits for a specific email or SMS, then fetches message content through the API.
-3. **Webhooks** - Best when another system should push data into Mailinator or when you want event-driven workflows around incoming payloads.
+Read the `text/event-stream` response one JSON object per line. Skip keepalive objects such as `{"ping":1}` when looking for messages. The API sends message summaries by default. Use `full=true` to include headers and body parts.
 
-## How it works
+### Wait for one test email
 
-The inbox UI subscribes to a websocket channel and receives a lightweight summary for every message that lands. Messages appear almost instantly, and you can pause the feed to stop updates while you inspect results. 
+Set `MAILINATOR_API_TOKEN` to your team API token and `MAILINATOR_DOMAIN` to your private domain name. Run the command, then send a test email to `signup-test` at that domain.
 
-## Related
+```bash
+curl --no-buffer --max-time 60 \
+  --header "Authorization: ${MAILINATOR_API_TOKEN}" \
+  "https://api.mailinator.com/api/v2/domains/${MAILINATOR_DOMAIN}/stream/signup-test?limit=1"
+```
 
-For programmatic access, use the [Messages API](https://www.mailinator.com/documentation/docs/api/stream-domain-messages/index.html) and [Webhooks](/documentation/docs/features/webhooks/). 
+Example output shows the opening ping followed by a message summary.
 
-Check our [SDK Overview](/documentation/docs/sdks/overview/) for libraries that support the streaming feed and other API functionality.
+```text
+{"ping":1}
+{"fromfull":"sender@example.com","subject":"Confirm your account","ip":"203.0.113.10","domain":"example-private.com","from":"Sender","origfrom":"Sender <sender@example.com>","to":"signup-test","id":"signup-test-1796435740-0000000000","time":1796435740000,"seconds_ago":0,"source":"EMAIL"}
+```
+
+The server closes the stream after one message because `limit=1`. If the stream is still open after 60 seconds, curl ends the request. Opening a second stream for the same inbox or reconnecting immediately after disconnecting can return HTTP `500` with an empty body.
+
+## Polling and webhooks
+
+[List inbox messages](/documentation/docs/api/list-inbox-messages/) for periodic checks or use its `wait` parameter to give a request a bounded wait for new messages. Use [incoming webhooks](/documentation/docs/features/webhooks/) to send JSON into Mailinator from another system.
