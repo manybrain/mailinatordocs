@@ -519,6 +519,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MessageSmtpLogOnly'
+        "500":
+          description: A request for a nonexistent message can return an empty response body.
         default:
           $ref: '#/components/responses/ErrorResponse'
   /api/v2/domains/{domain}/messages/{messageId}/smtplog:
@@ -537,6 +539,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MessageSmtpLogOnly'
+        "500":
+          description: A request for a nonexistent message can return an empty response body.
         default:
           $ref: '#/components/responses/ErrorResponse'
   /api/v2/domains/{domain}/inboxes/{inbox}/messages/{messageId}/raw:
@@ -660,21 +664,19 @@ paths:
       operationId: streamDomainMessages
       summary: Stream all messages from a domain
       description: >-
-        Streams all messages near live for the supplied domain. Use the optional query
-        parameters to control pagination, throttling, and message handling.
+        Opens a long-lived HTTP response that delivers new messages for the
+        selected domain as they arrive.
       parameters:
         - $ref: '#/components/parameters/PrivateDomainParam'
-        - $ref: '#/components/parameters/FullParam'
-        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/StreamFullParam'
+        - $ref: '#/components/parameters/StreamLimitParam'
         - $ref: '#/components/parameters/ThrottleIntervalParam'
         - $ref: '#/components/parameters/DeleteOnFetchParam'
       responses:
         "200":
-          description: Message stream retrieved
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MessageSummary'
+          $ref: '#/components/responses/MessageStreamResponse'
+        "500":
+          description: The stream could not be opened. The response body is empty.
         default:
           $ref: '#/components/responses/ErrorResponse'
   /api/v2/domains/{domain}/stream/{inbox}:
@@ -684,23 +686,26 @@ paths:
       operationId: streamInboxMessages
       summary: Stream all messages from an inbox
       description: >-
-        Streams all messages near live for a specific inbox. Use the optional query
-        parameters to control pagination, throttling, and message handling.
+        Opens a long-lived HTTP response that delivers new messages for the
+        specified inbox only.
       parameters:
         - $ref: '#/components/parameters/PrivateDomainParam'
         - $ref: '#/components/parameters/InboxParam'
-        - $ref: '#/components/parameters/FullParam'
-        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/StreamFullParam'
+        - $ref: '#/components/parameters/StreamLimitParam'
         - $ref: '#/components/parameters/ThrottleIntervalParam'
         - $ref: '#/components/parameters/DeleteOnFetchParam'
       responses:
         "200":
-          description: Message stream retrieved
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MessageSummary'
+          $ref: '#/components/responses/MessageStreamResponse'
         "500":
+          description: >-
+            The stream could not be opened. The response body is empty. This
+            can occur when opening a second stream for the same inbox or when
+            reconnecting immediately after the client disconnects. Invalid
+            query values such as `limit=0` or `throttleInterval=2s` can also
+            produce this response.
+        default:
           $ref: '#/components/responses/ErrorResponse'
   /api/v2/totp/{totp_secret_key}:
     get:
@@ -790,7 +795,9 @@ components:
       in: path
       required: true
       description: >-
-        Private domain scope. Provide a team private domain or custom domain.
+        Use `private` to stream all of the team's private domains, or provide a
+        specific team private domain or custom domain. Streaming requires a
+        private domain scope.
       schema:
         type: string
     InboxParam:
@@ -844,6 +851,16 @@ components:
         minimum: 1
         maximum: 99
         default: 50
+    StreamLimitParam:
+      name: limit
+      in: query
+      required: false
+      description: >-
+        Maximum number of messages to deliver. The server closes the stream
+        after delivering this many messages.
+      schema:
+        type: integer
+        minimum: 1
     SortParam:
       name: sort
       in: query
@@ -880,6 +897,16 @@ components:
       schema:
         type: boolean
         default: false
+    StreamFullParam:
+      name: full
+      in: query
+      required: false
+      description: >-
+        When true, message events include headers and body parts. The same
+        `limit` applies to full messages and summaries.
+      schema:
+        type: boolean
+        default: false
     WaitParam:
       name: wait
       in: query
@@ -894,8 +921,8 @@ components:
       in: query
       required: false
       description: >-
-        Minimum delay before the fetched message is scheduled for deletion (e.g.,
-        `1s`, `5m`, `1h`).
+        Minimum delay before a returned message is eligible for deletion (e.g.,
+        `1s`, `5m`, `1h`). The server deletes eligible messages asynchronously.
       schema:
         type: string
     DomainNameParam:
@@ -929,11 +956,31 @@ components:
       in: query
       required: false
       description: >-
-        Throttle interval to control the rate of streaming messages (e.g.,
-        `1s`, `5s`, `1m`).
+        Requested throttle interval in milliseconds. The server can deliver
+        messages sooner than this interval.
       schema:
-        type: string
+        type: integer
+        example: 2000
   responses:
+    MessageStreamResponse:
+      description: |
+        The response uses chunked transfer encoding over HTTP/1.1. Read the
+        body as one JSON object per line, with each line terminated by CRLF
+        (`\r\n`). The lines have no `data:` or `event:` prefixes.
+
+        The schema describes one line. Each line contains a message summary,
+        a full message when `full=true`, or a keepalive object. Ignore
+        keepalives. The server sends them when the stream opens and after
+        about 45 to 48 seconds without other data.
+
+        ```json
+        {"ping":1}
+        {"fromfull":"sender@example.com","subject":"Confirm your account","ip":"203.0.113.10","domain":"example-private.com","from":"Sender","origfrom":"Sender <sender@example.com>","to":"signup","id":"signup-1796435740-0000000000","time":1796435740000,"seconds_ago":0,"source":"EMAIL"}
+        ```
+      content:
+        text/event-stream:
+          schema:
+            $ref: '#/components/schemas/StreamEvent'
     ErrorResponse:
       description: Error response
       content:
@@ -1026,6 +1073,32 @@ components:
             ttl:
               type: integer
       additionalProperties: true
+    StreamMessageSummary:
+      allOf:
+        - $ref: '#/components/schemas/MessageSummary'
+        - type: object
+          properties:
+            domain:
+              type: string
+            fromfull:
+              type: string
+            ip:
+              type: string
+    StreamPing:
+      type: object
+      description: Keepalive object sent when the stream opens and during idle periods.
+      properties:
+        ping:
+          type: integer
+          example: 1
+      required:
+        - ping
+    StreamEvent:
+      description: JSON object on one line of a message stream.
+      anyOf:
+        - $ref: '#/components/schemas/StreamMessageSummary'
+        - $ref: '#/components/schemas/MessageDetail'
+        - $ref: '#/components/schemas/StreamPing'
     MessageHeadersResponse:
       type: object
       description: SMTP and transport headers for a message.
@@ -1166,27 +1239,45 @@ components:
       additionalProperties: true
     MessageSmtpLogOnly:
       type: object
-      description: Simplified SMTP log response.
+      description: >-
+        When an SMTP log is available, `log` contains an array of entries.
+        The API returns `{"log":""}` when no log is available, including for
+        messages created through the API. An invalid message ID or an
+        inaccessible message can also return an empty string.
       properties:
         log:
-          type: array
-          items:
-            $ref: '#/components/schemas/MessageSmtpLogEntry'
+          oneOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/MessageSmtpLogEntry'
+            - type: string
+              enum: [""]
+              description: No SMTP log is available for this message.
       required:
         - log
     SmtpLogResponse:
       $ref: '#/components/schemas/MessageSmtpLogOnly'
     MessageSmtpLogEntry:
       type: object
+      description: One event in the SMTP session that delivered the message.
       properties:
         log:
           type: string
+          description: >-
+            Event text, such as an SMTP command or reply. Events such as
+            `TLS_ACTIVE` and `SOCKET_CLOSED` can omit this field.
         time:
           type: string
+          description: >-
+            Elapsed milliseconds since the SMTP connection opened, represented
+            as a string of digits.
+          example: "277"
         event:
           type: string
+          description: >-
+            Known event types include `SOCKET_OPEN`, `INCOMING`, `OUTGOING`,
+            `TLS_ACTIVE`, `DATA`, and `SOCKET_CLOSED`.
       required:
-        - log
         - time
         - event
       additionalProperties: true
