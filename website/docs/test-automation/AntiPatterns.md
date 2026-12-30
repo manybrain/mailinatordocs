@@ -24,9 +24,13 @@ On top of that, your test spends time signing in, loading pages, and waiting for
 
 Use the Mailinator API to read test email. Your test runner can poll the inbox directly and fetch the matching message by ID as soon as it appears. That cuts out browser sign-in and page loads and gives your test documented fields to check.
 
-| Test | Website anti-pattern | API workflow |
+| Comparison | Website anti-pattern | API workflow |
 | --- | --- | --- |
 | Emailed one-time password (OTP) | Request a code from your app → sign in to Mailinator → open the email and copy the code | Request a code from your app → fetch the email and read the code → verify your app accepts it |
 | Email delivery and content | Trigger an email → open the Mailinator inbox → refresh until the email appears → open it and check the content | Trigger an email → poll the inbox for the expected message → fetch it and check the subject or body |
+| Time spent waiting | Each run adds time for sign-in, page loads, inbox rendering, and refreshes. Those waits vary from run to run. | Requests return message data directly. The test can check it as soon as the email is available, without waiting for Mailinator pages to load or render. |
+| Reliability | Tests depend on selectors, browser sessions, and website verification steps. | Tests authenticate with an API token and check documented response fields. |
+
+Chris Kenst's NetSuite automation shows how quickly an API call can fit into a browser test. The script retrieved a two-factor code through the Mailinator Authenticator API. By the time NetSuite's security page was ready, the code was already available and the script entered it without an additional wait. This example uses a time-based one-time password (TOTP) from [Mailinator Authenticator](../features/Authenticatorinator.md). [Read the NetSuite walkthrough](https://www.kenst.com/building-netsuite-automated-tests-in-english/).
 
 Use a [team API token](../api/mailinator-api.info.mdx) from your test runner. Send each test run's email to a [unique inbox](../guides/GoodInboxNames.md) on your private domain. [Poll the inbox](../api/list-inbox-messages.api.mdx) with a timeout. When the expected email appears, [fetch the message by ID](../api/get-inbox-message.api.mdx).
