@@ -73,6 +73,7 @@ const sidebars = {
         description: "You can integrate Mailinator into any testing framework or project, regardless of the programming language it's written in.",
       },
       items: [
+        'test-automation/anti-patterns',
         'test-automation/playwright',
         'test-automation/cypress',
         'test-automation/postman',
