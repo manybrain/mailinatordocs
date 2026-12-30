@@ -3,15 +3,26 @@ id: anti-patterns
 title: Test Automation Anti-Patterns
 ---
 
-Use the Mailinator API to read email in automated tests. Keep Mailinator website logins and inbox scraping out of your test flow.
+There are some common test automation anti-patterns and bad practices we see at Mailinator.
 
-## Why website checks are slow and brittle
+We've outlined a few of those cases here, along with ways to make your tests faster and more reliable.
 
-A browser check spends time signing in, loading pages, and waiting for the inbox to render after each refresh. An expired session, a changed inbox layout, or a Cloudflare challenge can stop your test before it reads an email that has already arrived.
+## Websites are slow and brittle
 
-API calls take browser sign-in and page loads out of the email check. Your test runner can fetch the matching message by ID as soon as it appears in the inbox response, then check documented fields like the subject and body. That makes the email check faster and removes its dependence on the inbox page layout.
+When your test automation framework drives a browser to access a third-party website like Mailinator, you take on extra maintenance for a site outside your control.
+
+1. A page update can break a locator or CSS selector.
+2. The site can block your test runner's IP address or change a firewall rule.
+3. A page can load slowly enough for the test to time out.
+4. The site can add another verification step.
+
+This is why we recommend using browser automation for sites you control.
+
+On top of that, your test spends time signing in, loading pages, and waiting for the inbox to render after each refresh. Those waits can vary from run to run. When a session expires, the test has to sign in again before it can read the inbox. A failure at any of those steps can make it look like the email never arrived.
 
 ## Use the API in your test flow
+
+Use the Mailinator API to read test email. Your test runner can poll the inbox directly and fetch the matching message by ID as soon as it appears. That cuts out browser sign-in and page loads and gives your test documented fields to check.
 
 | Test | Website anti-pattern | API workflow |
 | --- | --- | --- |
