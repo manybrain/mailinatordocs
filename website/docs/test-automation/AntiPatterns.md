@@ -3,22 +3,19 @@ id: anti-patterns
 title: Test Automation Anti-Patterns
 ---
 
-Do not sign in to the Mailinator website, scrape inbox pages, or refresh them to wait for email in an automated test. Use your browser automation to exercise your application. Retrieve test email from your private Mailinator domain using the API or an SDK.
+Use the Mailinator API to read email in automated tests. Keep Mailinator website logins and inbox scraping out of your test flow.
 
-## Why website automation breaks
+## Why website checks are slow and brittle
 
-Scripts that read email through the website depend on a browser session and the page layout. An expired session or a changed inbox page can break the script. Website security rules can also challenge or block automated browsers before they reach the inbox. Your test can fail in any of these cases even when the email arrived.
+A browser check spends time signing in, loading pages, and waiting for the inbox to render after each refresh. An expired session, a changed inbox layout, or a Cloudflare challenge can stop your test before it reads an email that has already arrived.
 
-The API gives your test structured message data and authenticates each request with a [team API token](../api/mailinator-api.info.mdx). In CI, load the token from your CI secret store and make API calls from the test runner.
+API calls take browser sign-in and page loads out of the email check. Your test runner can fetch the matching message by ID as soon as it appears in the inbox response, then check documented fields like the subject and body. That makes the email check faster and removes its dependence on the inbox page layout.
 
-## Check that an email arrived
+## Use the API in your test flow
 
-1. Trigger your application to send the email to a [unique inbox for the test run](../guides/GoodInboxNames.md) on your private domain.
-2. [List inbox messages](../api/list-inbox-messages.api.mdx) until the expected message appears or your test reaches its timeout. If the inbox receives several messages, match the expected one by subject, sender, or a value unique to the test.
-3. [Fetch the message by ID](../api/get-inbox-message.api.mdx) and check the content your test depends on, such as the subject or body. If you need a password reset or verification URL, you can [list the links in the message](../api/list-inbox-message-links.api.mdx).
+| Test | Website anti-pattern | API workflow |
+| --- | --- | --- |
+| Emailed one-time password (OTP) | Request a code from your app → sign in to Mailinator → open the email and copy the code | Request a code from your app → fetch the email and read the code → verify your app accepts it |
+| Email delivery and content | Trigger an email → open the Mailinator inbox → refresh until the email appears → open it and check the content | Trigger an email → poll the inbox for the expected message → fetch it and check the subject or body |
 
-## Check an emailed one-time password (OTP)
-
-Trigger your application's code delivery and use the same API steps to find and fetch the email. Read the code from the message body. If you're testing delivery, check that the email contains a code in the expected format. If you're testing sign-in end to end, enter the retrieved code in your application and verify that sign-in succeeds.
-
-For examples of making Mailinator API calls from a browser test suite, see the [Playwright](./Playwright.md) and [Cypress](./Cypress.md) guides.
+Use a [team API token](../api/mailinator-api.info.mdx) from your test runner. Send each test run's email to a [unique inbox](../guides/GoodInboxNames.md) on your private domain. [Poll the inbox](../api/list-inbox-messages.api.mdx) with a timeout. When the expected email appears, [fetch the message by ID](../api/get-inbox-message.api.mdx).
