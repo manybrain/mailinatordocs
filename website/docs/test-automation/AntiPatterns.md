@@ -24,11 +24,14 @@ Every run also spends time signing in, loading pages, and waiting for the inbox 
 
 Use the Mailinator API to read test email. Your test runner can poll the inbox, fetch the matching message by ID, and check its subject or body. That removes the time spent signing in and rendering pages, along with the selectors and browser sessions you'd otherwise have to maintain.
 
-| Check | Website | API |
+In our browser checks, all three repeat visits hit Cloudflare verification and timed out after 15 seconds. All three API email checks completed in under 265 ms.
+
+| Approach | Steps | Estimated time |
 | --- | --- | --- |
-| Access an inbox | **3.41–3.61 seconds** to load a public inbox | **109–187 ms** to list a private inbox |
-| Read an email | Open the message and wait for it to render | **227–265 ms** to list the inbox and fetch a prepared email |
-| Repeat checks | All three repeat visits hit Cloudflare verification and timed out after 15 seconds | All three email checks completed in under 265 ms |
+| Public website | Open a public inbox | About **3.5 seconds** (measured) |
+| Private website | Sign in and open a private inbox | **5 seconds or more** (estimated) |
+| API inbox check | List messages in a private inbox | **109–187 ms** (measured) |
+| API email check | List the inbox and fetch a prepared email | **227–265 ms** (measured) |
 
 In Chris Kenst's NetSuite test, the script retrieved a two-factor code through the Mailinator API. By the time NetSuite's security page was ready, the code was already available. The script entered it without an additional wait. That test used a time-based one-time password (TOTP) from [Mailinator Authenticator](../features/Authenticatorinator.md). [Read the NetSuite walkthrough](https://www.kenst.com/building-netsuite-automated-tests-in-english/).
 
